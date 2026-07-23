@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurodrive"
+version = "0.1.0"
+description = "A lidar-driven autonomous racing environment for reinforcement learning (Gymnasium)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Yahia Ferchichi" }]
+keywords = ["reinforcement-learning", "gymnasium", "autonomous-driving", "racing", "environment"]
+dependencies = [
+    "gymnasium>=0.29",
+    "numpy>=1.23",
+    "pygame>=2.5",
+]
+
+[project.optional-dependencies]
+train = ["stable-baselines3>=2.0", "torch>=2.0", "tensorboard>=2.12"]
+media = ["imageio>=2.31", "imageio-ffmpeg>=0.4"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.urls]
+Homepage = "https://github.com/yferc/neurodrive"
+
+[tool.setuptools.packages.find]
+include = ["neurodrive*"]
+
+[tool.ruff]
+line-length = 100
